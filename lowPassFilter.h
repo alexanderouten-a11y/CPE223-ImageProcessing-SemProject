@@ -4,3 +4,6 @@
 
 
 #endif // LOWPASSFILTER_H_INCLUDED
+
+void lowPass(int width, int height, unsigned char image);
+
