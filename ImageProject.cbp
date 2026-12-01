@@ -37,6 +37,14 @@
 		<Linker>
 			<Add library="m" />
 		</Linker>
+		<Unit filename="HistEq.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="HistEq.h" />
+		<Unit filename="highPassFilter.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="highPassFilter.h" />
 		<Unit filename="image_io.c">
 			<Option compilerVar="CC" />
 		</Unit>
