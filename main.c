@@ -21,6 +21,7 @@ int main(void)
     /* Declare */
     char filename[100];
     int width, height;
+    int select = 0;
 
     /* Input: read the image file */
     printf("Image file (e.g. images/cat.jpg): ");
@@ -34,11 +35,38 @@ int main(void)
     printf("Top-left pixel:  %d\n", image[0][0]);
     printf("Center pixel:    %d\n", image[height / 2][width / 2]);
 
+    printf("Please choose the corresponding number to select a filter or leave:\n");
+    printf("1: Low Pass Filter\n");
+    printf("2: High Pass Filter\n");
+    printf("3: Histogram Equalization Filter\n");
+    printf("4: End Filter\n");
 
+    while (select != 4) {
+        scanf("%d", &select);
+        if (select == 1) {
+            printf("Thank you for choosing: Low Pass Filter!\n");
+            lowPass(width, height, image);
+        }
+        else if (select == 2) {
+            printf("Thank you for choosing: High Pass Filter!\n");
+            highPass(width, height, image);
+        }
+        else if (select == 3) {
+            printf("Thank you for choosing: Histogram Equalization Filter!\n");
+            HistEq(width, height, image);
+        }
+        else if (select == 4) {
+            printf("Goodbye!\n");
+            break;
+        }
+        else {
+            printf("ERROR: INVALID PROMPT");
+        }
+    }
     /* Output: save the image (the extension picks the format) */
     //lowPass(width, height, image);
     //highPass(width, height, image);
-    HistEq(width, height, image);
+    //HistEq(width, height, image);
     if (!writeImage("output/result2.png", image, width, height)) {
         return 1;
     }
