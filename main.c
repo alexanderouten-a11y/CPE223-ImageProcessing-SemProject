@@ -35,42 +35,49 @@ int main(void)
     printf("Top-left pixel:  %d\n", image[0][0]);
     printf("Center pixel:    %d\n", image[height / 2][width / 2]);
 
+    //prompt for menu
     printf("Please choose the corresponding number to select a filter or leave:\n");
     printf("1: Low Pass Filter\n");
     printf("2: High Pass Filter\n");
     printf("3: Histogram Equalization Filter\n");
     printf("4: End Filter\n");
 
+    //menu loop with input validation
     while (select != 4) {
         scanf("%d", &select);
         if (select == 1) {
             printf("Thank you for choosing: Low Pass Filter!\n");
             lowPass(width, height, image);
+
+            if (!writeImage("output/result2.png", image, width, height)) {
+                return 1;
+            }
+            printf("Saved output/result2.png\n");
         }
         else if (select == 2) {
             printf("Thank you for choosing: High Pass Filter!\n");
             highPass(width, height, image);
+            if (!writeImage("output/result2.png", image, width, height)) {
+                return 1;
+            }
+            printf("Saved output/result2.png\n");
         }
         else if (select == 3) {
             printf("Thank you for choosing: Histogram Equalization Filter!\n");
             HistEq(width, height, image);
+            if (!writeImage("output/result2.png", image, width, height)) {
+                return 1;
+            }
+            printf("Saved output/result2.png\n");
         }
         else if (select == 4) {
             printf("Goodbye!\n");
             break;
         }
         else {
-            printf("ERROR: INVALID PROMPT");
+            printf("ERROR: INVALID PROMPT\n");
         }
     }
-    /* Output: save the image (the extension picks the format) */
-    //lowPass(width, height, image);
-    //highPass(width, height, image);
-    //HistEq(width, height, image);
-    if (!writeImage("output/result2.png", image, width, height)) {
-        return 1;
-    }
-    printf("Saved output/result2.png\n");
 
     return 0;
 }
