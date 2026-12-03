@@ -22,6 +22,7 @@ int main(void)
     char filename[100];
     int width, height;
     int select = 0;
+    int amount;
 
     /* Input: read the image file */
     printf("Image file (e.g. images/cat.jpg): ");
@@ -47,7 +48,19 @@ int main(void)
         scanf("%d", &select);
         if (select == 1) {
             printf("Thank you for choosing: Low Pass Filter!\n");
-            lowPass(width, height, image);
+
+            printf("Once or Twice? (Type 1 or 2)\n");
+            scanf("%d", &amount);
+            if (amount == 1) {
+                lowPass(width, height, image);
+            }
+            else if (amount == 2) {
+                lowPass(width, height, image);
+                lowPass(width, height, image);
+            }
+            else {
+                printf("ERROR\n");
+            }
 
             if (!writeImage("output/result2.png", image, width, height)) {
                 return 1;
@@ -56,7 +69,20 @@ int main(void)
         }
         else if (select == 2) {
             printf("Thank you for choosing: High Pass Filter!\n");
-            highPass(width, height, image);
+
+            printf("Once or Twice? (Type 1 or 2)\n");
+            scanf("%d", &amount);
+            if (amount == 1) {
+                lowPass(width, height, image);
+            }
+            else if (amount == 2) {
+                highPass(width, height, image);
+                highPass(width, height, image);
+            }
+            else {
+                printf("ERROR\n");
+            }
+
             if (!writeImage("output/result2.png", image, width, height)) {
                 return 1;
             }
@@ -64,7 +90,20 @@ int main(void)
         }
         else if (select == 3) {
             printf("Thank you for choosing: Histogram Equalization Filter!\n");
-            HistEq(width, height, image);
+
+            printf("Once or Twice? (Type 1 or 2)\n");
+            scanf("%d", &amount);
+            if (amount == 1) {
+                lowPass(width, height, image);
+            }
+            else if (amount == 2) {
+                HistEq(width, height, image);
+                HistEq(width, height, image);
+            }
+            else {
+                printf("ERROR\n");
+            }
+
             if (!writeImage("output/result2.png", image, width, height)) {
                 return 1;
             }
